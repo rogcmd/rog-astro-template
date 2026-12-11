@@ -1,0 +1,23 @@
+/* --general styles page-- */
+@import "./reset.css";
+
+h1,h2,h3,h4,h5,h6 {
+  text-box: trim-both cap alpha;
+  font-family: var(--display);
+}
+
+*:not(h1,h2,h3,h4,h5,h6) {
+  font-family: var(--body-text);
+}
+
+html {
+  /* color-scheme: light dark; */
+}
+
+@media (prefers-color-scheme: dark) {
+  
+}
+
+@media (prefers-color-scheme: light) {
+  
+}

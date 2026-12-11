@@ -1,0 +1,51 @@
+---
+import { Font } from "astro:assets";
+import '~/style/styles.css'
+import {SITE_TITLE, SITE_DESCRIPTION} from "~/consts"
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const ogImage = new URL(`${basePath}/ogImage.png`, Astro.site);
+
+const {pageTitle = "page title"} = Astro.props
+const {description = "page description"} = Astro.props
+---
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="canonical" href={canonicalURL} />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content={Astro.generator} />
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content={SITE_TITLE}/>
+  <meta property="og:description" content={SITE_DESCRIPTION}/>
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:url" content={canonicalURL} />
+  <!-- opengraph: twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={SITE_DESCRIPTION} />
+
+  <!-- Fonts -->
+  <Font cssVariable="--body-text" preload />
+  <Font cssVariable="--display" preload />
+
+  <title>{pageTitle}</title>
+  <meta name="description" content={description}>
+</head>
+
+<body>
+  <slot />
+</body>
+
+</html>
