@@ -8,6 +8,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const ogImage = new URL(`${basePath}/ogImage.png`, Astro.site);
 const icon = new URL(`${basePath}/icon.png`, Astro.site);
+const favicon = new URL(`${basePath}/favicon.svg`, Astro.site);
 
 const {pageTitle = "page title"} = Astro.props
 const {description = "page description"} = Astro.props
@@ -17,8 +18,8 @@ const {description = "page description"} = Astro.props
 
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" type="image/svg+xml" href={icon} />
-  <link rel="icon" href={icon} />
+  <link rel="icon" type="image/png" href={icon} />
+  <link rel="apple-touch-icon" href={icon} />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="canonical" href={canonicalURL} />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
